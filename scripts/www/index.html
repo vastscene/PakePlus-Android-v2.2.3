@@ -1,11 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>PakePlus</title>
-    </head>
-    <body>
-        PakePlus
-    </body>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国际象棋</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>国际象棋</h1>
+        
+        <!-- 游戏模式选择 -->
+        <div id="mode-selection" class="mode-selection">
+            <h2>选择游戏模式</h2>
+            <div class="mode-buttons">
+                <button id="pve-btn" class="mode-btn">
+                    <span class="mode-icon">🤖</span>
+                    <span class="mode-text">人机对战</span>
+                    <span class="mode-desc">与AI对弈</span>
+                </button>
+                <button id="pvp-btn" class="mode-btn">
+                    <span class="mode-icon">👥</span>
+                    <span class="mode-text">双人对战</span>
+                    <span class="mode-desc">与朋友对弈</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 游戏主界面 -->
+        <div id="game-interface" class="game-interface hidden">
+            <div class="game-info">
+                <div class="current-turn">当前回合: <span id="turn">白方</span></div>
+                <div class="captured-pieces">
+                    <div class="captured-white">白方被吃: <span id="captured-white"></span></div>
+                    <div class="captured-black">黑方被吃: <span id="captured-black"></span></div>
+                </div>
+            </div>
+            <div class="board-container">
+                <div id="board" class="board"></div>
+            </div>
+            <div class="controls">
+                <button id="reset-btn">重新开始</button>
+                <button id="undo-btn">悔棋</button>
+                <button id="change-mode-btn">切换模式</button>
+            </div>
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+    <script src="chess.js"></script>
+</body>
 </html>
