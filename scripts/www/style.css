@@ -1,0 +1,293 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+}
+
+/* 模式选择界面 */
+.mode-selection {
+    text-align: center;
+    padding: 20px;
+}
+
+.mode-selection h2 {
+    color: #555;
+    margin-bottom: 30px;
+    font-size: 1.5em;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 40px;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.mode-btn:hover {
+    border-color: #667eea;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.mode-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.mode-text {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.mode-desc {
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* 游戏界面 */
+.game-interface.hidden {
+    display: none;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.current-turn {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #495057;
+}
+
+.current-turn span {
+    color: #007bff;
+}
+
+.captured-pieces {
+    display: flex;
+    gap: 20px;
+}
+
+.captured-white, .captured-black {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.board-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    border: 4px solid #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.cell {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.cell.light {
+    background-color: #f0d9b5;
+}
+
+.cell.dark {
+    background-color: #b58863;
+}
+
+.cell:hover {
+    filter: brightness(1.1);
+}
+
+.cell.selected {
+    background-color: #7b61ff !important;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.cell.valid-move {
+    position: relative;
+}
+
+.cell.valid-move::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(0, 255, 0, 0.5);
+    border-radius: 50%;
+}
+
+.cell.valid-capture {
+    background-color: rgba(255, 0, 0, 0.3) !important;
+}
+
+.cell.last-move {
+    box-shadow: inset 0 0 0 4px #ffd700;
+}
+
+.piece {
+    cursor: grab;
+    transition: transform 0.1s ease;
+}
+
+.piece:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+#reset-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+#undo-btn {
+    background: #6c757d;
+    color: white;
+}
+
+#undo-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+#change-mode-btn {
+    background: #28a745;
+    color: white;
+}
+
+#change-mode-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.message {
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    min-height: 30px;
+    color: #dc3545;
+}
+
+.message.success {
+    color: #28a745;
+}
+
+/* 坐标标签 */
+.coordinates {
+    position: absolute;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+@media (max-width: 600px) {
+    .board {
+        grid-template-columns: repeat(8, 45px);
+        grid-template-rows: repeat(8, 45px);
+    }
+    
+    .cell {
+        width: 45px;
+        height: 45px;
+        font-size: 30px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .mode-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .mode-btn {
+        min-width: 200px;
+    }
+}
